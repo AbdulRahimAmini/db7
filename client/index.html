@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Orphan App</title>
+</head>
+<body>
+
+<h2>System Working ✅</h2>
+
+<input id="name" placeholder="name">
+<input id="age" placeholder="age">
+<input id="gender" placeholder="gender">
+<button onclick="add()">Add</button>
+
+<table border="1">
+<tbody id="t"></tbody>
+</table>
+
+<script>
+async function load(){
+ const r = await fetch("/api/orphans");
+ const d = await r.json();
+ t.innerHTML = d.map(x=>`<tr>
+  <td>${x.name}</td>
+  <td>${x.age}</td>
+  <td>${x.gender}</td>
+ </tr>`).join("");
+}
+
+async function add(){
+ await fetch("/api/orphans",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   name:name.value,
+   age:age.value,
+   gender:gender.value
+  })
+ });
+ load();
+}
+
+load();
+</script>
+
+</body>
+</html>
